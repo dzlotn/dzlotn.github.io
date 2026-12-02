@@ -29,10 +29,12 @@ function step(by) {
 }
 // skillsHtml is only passed for projects: wide image on top. Travel photos are mostly
 // portrait, so trips put the photo beside the text instead.
-function openPopup(title, text, images, skillsHtml = '', codeUrl = '') {
+function openPopup(title, text, images, skillsHtml = '', codeUrl = '', role = '') {
   slides = images;
   index = 0;
   $('title').textContent = title;
+  $('role').textContent = role;
+  $('role').hidden = !role;
   $('text').textContent = text;
   $('skills').innerHTML = skillsHtml;
   $('code').href = codeUrl;
@@ -119,7 +121,7 @@ function pointOnCircle(i, total, radius) {
     // a narrated demo video (if there is one) comes first, then the screenshot
     const media = [{ src: project.image, alt: project.title }];
     if (project.video) media.unshift({ video: project.video, captions: project.captions, alt: `${project.title} demo video` });
-    clickable(g, () => openPopup(project.title, project.blurb, media, skillTags(project), project.code));
+    clickable(g, () => openPopup(project.title, project.blurb, media, skillTags(project), project.code, project.role));
   });
 
   // hover a project to light up its skills, or a skill to light up its projects
