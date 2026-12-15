@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://dzlotn.github.io/images/me.jpg">
   <meta property="og:url" content="https://dzlotn.github.io/">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
   <nav class="nav">
@@ -140,12 +140,12 @@
 
   <footer>
     <p>© 2026 Daniel Zlotnick</p>
-    <button id="mystery" aria-label="Mystery Button"><span id="mystery-label" aria-hidden="true">Mystery Button</span></button>
+    <button id="mystery">Mystery Button</button>
   </footer>
 
-  <!-- full-screen particle animation opened by the mystery button -->
+  <!-- full-screen diffusion animation opened by the mystery button -->
   <dialog id="diffusion" aria-label="Mystery animation">
-    <canvas id="particles"></canvas>
+    <canvas id="diffusion-image" width="256" height="256"></canvas>
     <div class="diffusion-caption">
       <p id="diffusion-step"></p>
       <p id="diffusion-text" aria-live="polite"></p>
@@ -171,6 +171,6 @@
   <script src="js/travel-data.js?v=5"></script>
   <script src="js/world.js?v=5"></script>
   <script src="js/main.js?v=7"></script>
-  <script src="js/mystery.js?v=4"></script>
+  <script src="js/mystery.js?v=7"></script>
 </body>
 </html>
