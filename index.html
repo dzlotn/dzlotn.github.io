@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://dzlotn.github.io/images/me.jpg">
   <meta property="og:url" content="https://dzlotn.github.io/">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
   <nav class="nav">
@@ -26,7 +26,16 @@
     <!-- ABOUT -->
     <section id="about">
       <div class="about">
-        <img src="images/me.jpg" alt="Daniel Zlotnick">
+        <!-- the round photo turns into the intro video -->
+        <div class="meet" id="meet">
+          <div class="portrait">
+            <video id="intro" src="video/intro.mp4?v=2" preload="none" playsinline aria-label="Daniel introducing himself">
+              <track kind="captions" src="video/intro.vtt" srclang="en" label="English" default>
+            </video>
+            <img id="intro-photo" src="images/me.jpg" alt="Daniel Zlotnick">
+          </div>
+          <button id="intro-play"><span class="play-icon" aria-hidden="true"></span><span id="intro-label">Let's meet in 24 seconds</span></button>
+        </div>
         <div>
           <h1>Hi, I'm Daniel.</h1>
           <p class="tagline">I build machine learning systems, from research on diffusion language models to AI tools at Morgan Stanley and Verizon.</p>
@@ -65,7 +74,7 @@
         <h3>2026</h3>
         <ul>
           <li class="pub">Paper accepted to <a href="https://neurips.cc/">NeurIPS 2026</a>: <a href="https://neurips.cc/virtual/2026/poster/150367"><em>Empowering Masked Diffusion Models to Self-Correct with Leave-One-Out Transformers</em></a></li>
-          <li>Promoted to Technology Vice President at <a href="https://cornelldatastrategy.com/">Cornell Data Strategy</a></li>
+          <li>Promoted to Technology Vice President at <a href="https://cornelldatastrategy.com/">Cornell Data Strategy</a>; previously Project Lead, leading two machine learning forecasting projects</li>
           <li>Software Engineering intern at <a href="https://www.morganstanley.com/">Morgan Stanley</a>, agenticizing Wealth Management account systems</li>
           <li>Joined the <a href="https://relax-ml.cs.cornell.edu/">Relax ML Lab</a> to research diffusion language models</li>
         </ul>
@@ -73,17 +82,14 @@
       <div class="year">
         <h3>2025</h3>
         <ul>
-          <li>Built motion-adaptive computer vision for underwater artifact removal at <a href="https://cuauv.org/">CUAUV</a></li>
-          <li>Led two machine learning forecasting projects at <a href="https://cornelldatastrategy.com/">Cornell Data Strategy</a></li>
+          <li>Built motion-adaptive computer vision for underwater artifact removal at <a href="https://cuauv.org/">Cornell Autonomous Underwater Vehicle</a></li>
           <li>Software Engineering intern at <a href="https://www.verizon.com/">Verizon</a>, building an AI semantic search engine for security risk</li>
           <li>Software Engineering intern at <a href="https://rawearthfoundation.org/">Raw Earth Foundation</a>, building volunteer web and mobile apps</li>
-          <li>Joined <a href="https://cornelldatastrategy.com/">Cornell Data Strategy</a>; promoted to Project Lead</li>
         </ul>
       </div>
       <div class="year">
         <h3>2024</h3>
         <ul>
-          <li>Joined the software subteam of <a href="https://cuauv.org/">Cornell Autonomous Underwater Vehicle</a></li>
           <li>Joined the <a href="https://cornellcyber.club/">Cornell Cybersecurity Club</a></li>
           <li>Started at the <a href="https://www.engineering.cornell.edu/">Cornell College of Engineering</a></li>
           <li>Earned the <a href="https://www.coursera.org/professional-certificates/google-advanced-data-analytics">Google Advanced Data Analytics Certificate</a></li>
@@ -102,8 +108,7 @@
       <div class="year">
         <h3>2022</h3>
         <ul>
-          <li class="pub">Paper: <a href="https://drive.google.com/file/d/1y4YNDAyWeJ02X8ZVRsGrgaTDKFc2r88H/view?usp=sharing"><em>A Materials Comparison in Minimizing Head Injury Severity from Falls</em></a></li>
-          <li class="pub">Poster: <a href="https://drive.google.com/file/d/1E__mxCfKJjP5b3twAkSi8eGrBDWYmOS3/view?usp=sharing"><em>A Comparison of Common Flooring Materials in Minimizing Head Injury Severity</em></a>, presented at state and national competitions</li>
+          <li class="pub">Paper: <a href="https://drive.google.com/file/d/1y4YNDAyWeJ02X8ZVRsGrgaTDKFc2r88H/view?usp=sharing"><em>A Materials Comparison in Minimizing Head Injury Severity from Falls</em></a>, with a <a href="https://drive.google.com/file/d/1E__mxCfKJjP5b3twAkSi8eGrBDWYmOS3/view?usp=sharing">poster</a> presented at state and national competitions</li>
         </ul>
       </div>
     </section>
@@ -133,7 +138,22 @@
     </section>
   </main>
 
-  <footer>© 2026 Daniel Zlotnick</footer>
+  <footer>
+    <p>© 2026 Daniel Zlotnick</p>
+    <button id="mystery" aria-label="Mystery Button"><span id="mystery-label" aria-hidden="true">Mystery Button</span></button>
+  </footer>
+
+  <!-- full-screen particle animation opened by the mystery button -->
+  <dialog id="diffusion" aria-label="Mystery animation">
+    <canvas id="particles"></canvas>
+    <div class="diffusion-caption">
+      <p id="diffusion-step"></p>
+      <p id="diffusion-text" aria-live="polite"></p>
+      <a id="diffusion-email" href="mailto:daniel.zlotnick5@gmail.com" hidden>Email me</a>
+    </div>
+    <button id="diffusion-next">Next</button>
+    <button id="diffusion-close" aria-label="Close">×</button>
+  </dialog>
 
   <!-- one popup shared by projects and travel pins -->
   <dialog id="box">
@@ -150,6 +170,7 @@
   <script src="js/projects-data.js?v=5"></script>
   <script src="js/travel-data.js?v=5"></script>
   <script src="js/world.js?v=5"></script>
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=7"></script>
+  <script src="js/mystery.js?v=4"></script>
 </body>
 </html>

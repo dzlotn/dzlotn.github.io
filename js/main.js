@@ -186,11 +186,16 @@ function pointOnCircle(i, total, radius) {
 /* ---------- highlight the nav link for the section on screen ---------- */
 (function trackSection() {
   const links = [...document.querySelectorAll('.nav a:not(.name)')];
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
-    }
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('main section').forEach(s => observer.observe(s));
+  const sections = [...document.querySelectorAll('main section')];
+  function update() {
+    // the current section is the last one to have reached the navbar. Contact is too short
+    // to get that far, so it counts once the page is scrolled to the bottom.
+    const left = document.documentElement.scrollHeight - innerHeight - scrollY;
+    const reached = sections.filter(s => s.getBoundingClientRect().top <= 120);
+    const current = left < 5 ? sections.at(-1) : reached.at(-1) || sections[0];
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+  }
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
 })();
